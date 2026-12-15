@@ -13,18 +13,23 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  # One job named "build": it is the check the default-branch ruleset requires.
+  build:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
-    strategy:
-      matrix:
-        # Raspberry Pi OS Bookworm (3.11) and Trixie (3.13).
-        python: ["3.11", "3.13"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Raspberry Pi OS Bookworm (3.11) and Trixie (3.13).
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: ${{ matrix.python }}
-      - run: python -m py_compile cutbridge.py send_gcode.py
+          python-version: |
+            3.11
+            3.13
       - run: sh -n install.sh
-      - run: python -m unittest discover -s tests -v
+      - name: Tests on each Python
+        run: |
+          for py in python3.11 python3.13; do
+            echo "== $py"
+            $py -m py_compile cutbridge.py send_gcode.py
+            $py -m unittest discover -s tests -v
+          done
