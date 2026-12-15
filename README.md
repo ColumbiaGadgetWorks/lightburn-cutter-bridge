@@ -23,7 +23,7 @@ of cuthulhu behind it.
 
 ## Install on the Pi
 
-Any Raspberry Pi OS (Lite is fine) with Python 3 — it already has it.
+Any Raspberry Pi OS (Lite is fine) with Python 3, which it already has.
 
 ```sh
 git clone https://github.com/ColumbiaGadgetWorks/lightburn-cutter-bridge
